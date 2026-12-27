@@ -1,0 +1,586 @@
+/*
+ * ST Mobile UI. Every rule sits under html.stm-on, which exists only on a phone
+ * with the toggle on. No colours of its own: all come from the SillyTavern theme
+ * and Moonlit Echoes. !important is here to beat Moonlit Echoes and SillyTavern's
+ * phone stylesheet.
+ */
+
+html.stm-on {
+    /* Non-zero only where the page is drawn behind the status bar; everything below the header follows. */
+    --stm-safe-top: env(safe-area-inset-top, 0px);
+    --topBarBlockSize: calc(56px + var(--stm-safe-top)) !important;
+    /* Moonlit Echoes adds the status bar again to Top Info Bar's strip and side panel; it is already counted. */
+    --moonlitTauriTopInset: 0px;
+    --stm-nav-height: 0px;
+}
+
+html.stm-on.stm-home {
+    --stm-nav-height: 64px;
+}
+
+html.stm-on body {
+    --stm-solid: rgb(from var(--SmartThemeBlurTintColor) r g b / 0.94);
+    --stm-opaque: rgb(from var(--SmartThemeBlurTintColor) r g b / 1);
+    --stm-raised: color-mix(in srgb, var(--SmartThemeBodyColor) 10%, transparent);
+    --stm-text: var(--SmartThemeBodyColor);
+    --stm-accent: var(--customThemeColor, var(--SmartThemeQuoteColor));
+}
+
+/*
+ * SillyTavern gives <html> a transform, so "fixed" hangs from a box of no height.
+ * Our own parts are "absolute" inside <body>, which is the size of the screen.
+ */
+
+/* ---- the top bar makes way; its drawers stay ---- */
+
+html.stm-on #top-bar,
+html.stm-on #top-settings-holder > .drawer > .drawer-toggle,
+html.stm-on #top-settings-holder > :not(.drawer) {
+    display: none !important;
+}
+
+/* ---- header and bottom bar ---- */
+
+#stm-header,
+#stm-nav,
+#stm-page,
+#stm-plus {
+    display: none;
+}
+
+html.stm-on #stm-header {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: var(--topBarBlockSize);
+    box-sizing: border-box;
+    z-index: 3004;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: var(--stm-safe-top) 4px 0;
+    color: var(--stm-text);
+    text-shadow: 0 1px 4px rgb(0 0 0 / 0.7);
+}
+
+html.stm-on.stm-home #stm-header,
+html.stm-on.stm-panel #stm-header {
+    background: var(--stm-opaque);
+    text-shadow: none;
+}
+
+html.stm-on #stm-header h1 {
+    flex: 1;
+    margin: 0;
+    /* Themes decorate headings; this one is a plain bar title. */
+    border: 0 !important;
+    background: none !important;
+    color: var(--stm-text) !important;
+    letter-spacing: normal;
+    font-size: 19px;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+html.stm-on #stm-header h1.stm-title {
+    font-size: 22px;
+    padding-left: 12px;
+}
+
+html.stm-on .stm-icon-button {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--stm-text);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+html.stm-on .stm-avatar {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--stm-raised);
+}
+
+html.stm-on button.stm-avatar-button {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+}
+
+html.stm-on .stm-name {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    text-align: left;
+    text-shadow: inherit;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+html.stm-on.stm-home #stm-nav {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: var(--stm-nav-height);
+    z-index: 3004;
+    display: flex;
+    background: var(--stm-opaque);
+    border-top: 1px solid var(--SmartThemeBorderColor);
+}
+
+html.stm-on #stm-nav button {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: 0;
+    background: transparent;
+    color: var(--stm-text);
+    font: inherit;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+html.stm-on #stm-nav button[aria-current] {
+    opacity: 1;
+}
+
+html.stm-on #stm-nav button span {
+    padding: 4px 16px;
+    border-radius: 14px;
+    font-size: 17px;
+}
+
+html.stm-on #stm-nav button[aria-current] span {
+    background: color-mix(in srgb, var(--stm-accent) 25%, transparent);
+    color: var(--stm-accent);
+}
+
+html.stm-on.stm-home #stm-page:not([hidden]) {
+    display: block;
+    position: absolute;
+    inset: var(--topBarBlockSize) 0 var(--stm-nav-height) 0;
+    z-index: 3004;
+    overflow-y: auto;
+    background: var(--stm-opaque);
+    color: var(--stm-text);
+}
+
+html.stm-on .stm-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    min-height: 62px;
+    padding: 8px 18px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 16px;
+    text-align: left;
+}
+
+html.stm-on .stm-row > i:first-child {
+    width: 24px;
+    color: var(--stm-accent);
+}
+
+html.stm-on .stm-row > span {
+    flex: 1;
+}
+
+/* ---- sheets ---- */
+
+html.stm-on .stm-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 3010;
+    background: rgb(0 0 0 / 0.35);
+}
+
+html.stm-on .stm-sheet {
+    position: absolute;
+    z-index: 3011;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 12px 20px;
+    background: var(--stm-opaque);
+    color: var(--stm-text);
+}
+
+html.stm-on .stm-sheet-bottom {
+    inset: auto 0 0 0;
+    max-height: 75dvh;
+    border-radius: 24px 24px 0 0;
+}
+
+html.stm-on .stm-sheet-top {
+    inset: var(--topBarBlockSize) 8px auto 8px;
+    max-height: calc(100dvh - var(--topBarBlockSize) - 16px);
+    border-radius: 20px;
+}
+
+html.stm-on .stm-sheet h3 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+html.stm-on .stm-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px 4px;
+}
+
+html.stm-on .stm-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.25;
+    text-align: center;
+}
+
+html.stm-on .stm-tile-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 18px;
+    background: var(--stm-raised);
+    color: var(--stm-accent);
+    font-size: 20px;
+}
+
+/* ---- the chat: everything sits on the background and sprite ---- */
+
+html.stm-on.stm-chat #sheld,
+html.stm-on.stm-chat #chat,
+html.stm-on.stm-chat #form_sheld {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+html.stm-on.stm-chat #sheld::before {
+    content: none !important;
+}
+
+/* Top Info Bar's two bars: reached from the ⋮ menu instead. */
+html.stm-on #extensionTopBar {
+    display: none !important;
+}
+
+html.stm-on.stm-chat.stm-infobar #extensionTopBar {
+    display: flex !important;
+}
+
+html.stm-on body:not(.waifuMode) #extensionTopBar {
+    margin-top: 0;
+}
+
+/* ---- the pencil's job count, and holding a message ---- */
+
+html.stm-on .stm-pencil {
+    position: relative;
+}
+
+html.stm-on .stm-badge {
+    position: absolute;
+    top: 4px;
+    right: 2px;
+    min-width: 16px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background: var(--stm-accent);
+    color: var(--stm-opaque);
+    font-size: 11px;
+    line-height: 16px;
+    text-shadow: none;
+}
+
+html.stm-on .stm-badge-failed {
+    background: var(--fullred);
+    color: var(--white100);
+}
+
+/* A held message opens our menu; "Select text" gives the selection back. */
+html.stm-on #chat .mes:not(.stm-selectable) .mes_text {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+html.stm-on #chat .mes_text textarea {
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+/* ---- the input bar ---- */
+
+html.stm-on #send_form {
+    opacity: 1 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    margin: 0 !important;
+    padding: 8px !important;
+}
+
+html.stm-on #nonQRFormItems {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    gap: 0 !important;
+    padding: 0 !important;
+}
+
+/* The box holds the left buttons, the text field and the gallery; only send is outside. */
+html.stm-on #leftSendForm {
+    order: 1;
+    flex: none;
+    width: auto !important;
+    min-height: 48px;
+    flex-wrap: nowrap;
+    align-items: flex-end !important;
+    align-self: stretch;
+    gap: 0;
+    margin: 0 !important;
+    padding: 0 4px !important;
+    border-radius: 24px 0 0 24px !important;
+    background: var(--stm-opaque) !important;
+}
+
+/* Buttons stay at the bottom as the text grows. */
+html.stm-on #stm-plus {
+    width: 40px;
+    margin-bottom: 2px;
+}
+
+html.stm-on #leftSendForm > :not(#stm-plus) {
+    margin: 0 0 10px !important;
+}
+
+html.stm-on #send_textarea {
+    order: 2;
+    flex: 1;
+    min-width: 0;
+    min-height: 48px !important;
+    margin: 0 !important;
+    padding: 14px 12px 14px 4px !important;
+    border-radius: 0 24px 24px 0 !important;
+    background: var(--stm-opaque) !important;
+    resize: none;
+    /* Stop growing and scroll, so the last messages stay in view. */
+    max-height: min(160px, 30dvh) !important;
+    overflow-y: auto;
+    scrollbar-width: thin !important;
+    /* The theme trims the top edge, which would notch the box. */
+    clip-path: none !important;
+}
+
+html.stm-on #send_textarea::placeholder {
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+html.stm-on #rightSendForm {
+    order: 3;
+    flex: none;
+    width: auto !important;
+    height: auto;
+    flex-wrap: nowrap;
+    align-items: stretch !important;
+    align-self: stretch;
+    gap: 0;
+    margin: 0 !important;
+    padding: 0;
+}
+
+/* The gallery and any other extra button: plain icons inside the box, like the plus. */
+/* display is left alone: SillyTavern shows and hides these. */
+html.stm-on #rightSendForm > div {
+    order: 0;
+    width: 44px !important;
+    min-width: 44px;
+    height: auto !important;
+    min-height: 48px;
+    flex-direction: column;
+    justify-content: flex-end;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0;
+    text-align: center;
+    font-size: 18px !important;
+    line-height: 48px;
+    background: var(--stm-opaque) !important;
+    color: var(--stm-text) !important;
+    opacity: 1 !important;
+}
+
+/* Send and Stop: the one round button outside the box. */
+html.stm-on #rightSendForm > #send_but,
+html.stm-on #rightSendForm > #mes_stop {
+    order: 1;
+    align-self: flex-end;
+    width: 48px !important;
+    min-width: 48px;
+    height: 48px !important;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    margin-left: 6px !important;
+    border-radius: 50%;
+    background: var(--stm-accent) !important;
+    color: var(--stm-opaque) !important;
+    text-shadow: none !important;
+}
+
+html.stm-on #rightSendForm > .qr--button {
+    display: flex;
+    /* Gallery Button Reposition centres it; here it stays at the bottom with the plus. */
+    align-self: stretch;
+    padding-right: 4px !important;
+    border-radius: 0 24px 24px 0;
+}
+
+html.stm-on #nonQRFormItems:has(#rightSendForm > .qr--button) #send_textarea {
+    border-radius: 0 !important;
+}
+
+/* The gallery quick reply is labelled with an emoji; draw the same kind of icon as the plus. */
+html.stm-on #rightSendForm > .qr--button[title="/show-gallery"] > * {
+    display: none;
+}
+
+html.stm-on #rightSendForm > .qr--button[title="/show-gallery"]::before {
+    content: "\f03e";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+}
+
+html.stm-on #options_button,
+html.stm-on #extensionsMenuButton,
+html.stm-on #options {
+    display: none !important;
+}
+
+html.stm-on #stm-plus {
+    display: block;
+    order: -1;
+}
+
+/* ---- home: the recent chats list, with no art behind it ---- */
+
+html.stm-on.stm-home #bg1,
+html.stm-on.stm-home #bg_custom,
+html.stm-on.stm-home #expression-wrapper,
+html.stm-on.stm-home #visual-novel-wrapper,
+html.stm-on.stm-home #form_sheld,
+html.stm-on.stm-home #chat > .mes,
+html.stm-on.stm-home .welcomeHeaderLogo,
+html.stm-on.stm-home .welcomeShortcutsSeparator,
+html.stm-on.stm-home .welcomeShortcuts > a,
+html.stm-on.stm-home .showRecentChats,
+html.stm-on.stm-home .hideRecentChats,
+html.stm-on.stm-home .showMoreChats {
+    display: none !important;
+}
+
+html.stm-on.stm-home #sheld {
+    top: var(--topBarBlockSize) !important;
+    height: calc(100dvh - var(--topBarBlockSize) - var(--stm-nav-height)) !important;
+    max-height: none !important;
+    border-radius: 0 !important;
+    background: var(--stm-opaque) !important;
+}
+
+html.stm-on.stm-home #chat {
+    max-height: none !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    mask-image: none !important;
+}
+
+html.stm-on.stm-home #chat .recentChat,
+html.stm-on.stm-home #chat .recentChat.hidden {
+    display: flex !important;
+    border: 0 !important;
+    border-radius: 0;
+    background: transparent !important;
+}
+
+html.stm-on.stm-home #chat .recentChat .chatMessage {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ---- SillyTavern's panels, opened as full pages ---- */
+
+/* The hidden top bar must not swallow taps meant for our header. */
+html.stm-on #top-settings-holder {
+    height: 0;
+    pointer-events: none;
+}
+
+html.stm-on #top-settings-holder .drawer-content {
+    pointer-events: auto;
+}
+
+html.stm-on #top-settings-holder > .drawer > .drawer-content.openDrawer {
+    position: fixed !important;
+    top: var(--topBarBlockSize) !important;
+    left: 0 !important;
+    width: 100dvw !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: 100dvw !important;
+    height: calc(100dvh - var(--topBarBlockSize) - var(--stm-nav-height)) !important;
+    max-height: calc(100dvh - var(--topBarBlockSize) - var(--stm-nav-height)) !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    overflow-y: auto;
+    background: var(--stm-opaque) !important;
+}
