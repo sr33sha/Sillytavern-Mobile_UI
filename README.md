@@ -1,9 +1,9 @@
 # Sillytavern-Mobile_UI
 Turning SillyTavern into a mobile app (WOAAA frfr!).
 
-<div align="center">
-  <img width="1220" height="2712" alt="Screenshot_2026-12-28-00-44-19-166_com android chrome" src="https://github.com/user-attachments/assets/cd848205-4ab5-42ef-a404-fd66f54a3e24" />
-</div>
+<p align="center">
+  <img width="250" alt="Chat screen" src="https://github.com/user-attachments/assets/cd848205-4ab5-42ef-a404-fd66f54a3e24" />
+</p>
 
 Basically, this is a mobile UI extension which themes SillyTavern like a mobile app. It has no extra features. It basically rearranges what SillyTavern and your extensions already bring to the table. That's literally it.
 
@@ -18,12 +18,14 @@ Basically, this is a mobile UI extension which themes SillyTavern like a mobile 
 
 yada yada
 
-<img width="1220" height="2712" alt="Screenshot_2026-12-28-00-49-44-392_com android chrome" src="https://github.com/user-attachments/assets/f3db3e40-c005-4dfb-92ea-6e57ae2b858e" />
-<img width="1220" height="2712" alt="Screenshot_2026-12-28-00-49-35-413_com android chrome" src="https://github.com/user-attachments/assets/bfd2533a-1b95-4bb4-9112-dde059946ff1" />
-<img width="1220" height="2712" alt="Screenshot_2026-12-28-00-46-48-315_com android chrome" src="https://github.com/user-attachments/assets/e55cf80d-393e-4baa-bc30-23f728e65101" />
-<img width="1220" height="2712" alt="Screenshot_2026-12-28-00-46-43-550_com android chrome" src="https://github.com/user-attachments/assets/34a8c017-c239-45b4-9dad-89bfab91c998" />
-<img width="1220" height="2712" alt="Screenshot_2026-12-28-00-44-53-374_com android chrome" src="https://github.com/user-attachments/assets/c4cc50e7-db28-4ac5-8a2f-5b0ead08bfa6" />
-<img width="1220" height="2712" alt="Screenshot_2026-12-28-00-44-39-451_com android chrome" src="https://github.com/user-attachments/assets/47316d9b-0536-46b2-b6c4-180a33ac321f" />
+<p align="center">
+  <img width="30%" alt="Screenshot 1" src="https://github.com/user-attachments/assets/f3db3e40-c005-4dfb-92ea-6e57ae2b858e" />
+  <img width="30%" alt="Screenshot 2" src="https://github.com/user-attachments/assets/bfd2533a-1b95-4bb4-9112-dde059946ff1" />
+  <img width="30%" alt="Screenshot 3" src="https://github.com/user-attachments/assets/e55cf80d-393e-4baa-bc30-23f728e65101" />
+  <img width="30%" alt="Screenshot 4" src="https://github.com/user-attachments/assets/34a8c017-c239-45b4-9dad-89bfab91c998" />
+  <img width="30%" alt="Screenshot 5" src="https://github.com/user-attachments/assets/c4cc50e7-db28-4ac5-8a2f-5b0ead08bfa6" />
+  <img width="30%" alt="Screenshot 6" src="https://github.com/user-attachments/assets/47316d9b-0536-46b2-b6c4-180a33ac321f" />
+</p>
 
 
 ## Where things are
