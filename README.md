@@ -40,3 +40,6 @@ yada yada
 | The character's name | Character card |
 | The picture beside the name | Enlarged avatar; back or ✕ closes it |
 | Back arrow in a chat | Chat list, with Chats, Characters, World Info, Settings |
+
+
+That's all folks ✌️ *vanishes*.
